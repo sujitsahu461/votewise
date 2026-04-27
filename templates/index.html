@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoteWise — Election Education AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F7F6F2;
+  --surface:#FFFFFF;
+  --surface2:#F1EFE8;
+  --border:#D3D1C7;
+  --border2:#B4B2A9;
+  --text:#2C2C2A;
+  --text2:#5F5E5A;
+  --text3:#888780;
+  --blue-bg:#E6F1FB;
+  --blue-border:#85B7EB;
+  --blue-text:#042C53;
+  --blue-mid:#378ADD;
+  --green-bg:#EAF3DE;
+  --green-text:#27500A;
+  --green-border:#97C459;
+  --amber-bg:#FAEEDA;
+  --amber-text:#633806;
+  --red-bg:#FCEBEB;
+  --red-text:#A32D2D;
+  --red-border:#F09595;
+  --radius-md:8px;
+  --radius-lg:12px;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+
+/* ── Header ── */
+.header{background:var(--surface);border-bottom:1px solid var(--border);padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:36px;height:36px;border-radius:var(--radius-md);background:var(--blue-bg);border:1px solid var(--blue-border);display:flex;align-items:center;justify-content:center;font-size:18px}
+.logo-name{font-family:'DM Serif Display',serif;font-size:20px;color:var(--text)}
+.logo-sub{font-size:12px;color:var(--text3);margin-top:-2px}
+.lvl-row{display:flex;gap:6px}
+.lvl{padding:5px 14px;border:1px solid var(--border);border-radius:20px;font-size:12px;cursor:pointer;background:var(--surface);color:var(--text2);transition:all .15s;font-family:'DM Sans',sans-serif;font-weight:500}
+.lvl:hover{border-color:var(--border2);color:var(--text)}
+.lvl.on{background:var(--green-bg);color:var(--green-text);border-color:var(--green-border)}
+
+/* ── Layout ── */
+.layout{display:flex;flex:1;height:calc(100vh - 60px)}
+.sidebar{width:260px;flex-shrink:0;border-right:1px solid var(--border);background:var(--surface);padding:20px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:16px}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+
+/* ── Sidebar ── */
+.s-title{font-size:10px;font-weight:600;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.mode-btn{display:flex;align-items:center;gap:9px;width:100%;padding:8px 10px;border:1px solid transparent;border-radius:var(--radius-md);background:none;cursor:pointer;text-align:left;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text2);transition:all .15s}
+.mode-btn:hover{background:var(--surface2);color:var(--text);border-color:var(--border)}
+.mode-icon{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.mode-label{font-weight:500}
+.mode-desc{font-size:11px;color:var(--text3);margin-top:1px}
+.starter-btn{display:block;width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);cursor:pointer;text-align:left;font-size:12px;color:var(--text2);font-family:'DM Sans',sans-serif;transition:all .15s;margin-bottom:5px;line-height:1.5}
+.starter-btn:hover{background:var(--surface2);color:var(--text);border-color:var(--border2)}
+.s-divider{border:none;border-top:1px solid var(--border);margin:4px 0}
+
+/* ── Chat ── */
+.chips{padding:10px 20px;border-bottom:1px solid var(--border);display:flex;gap:6px;overflow-x:auto;background:var(--surface);flex-shrink:0}
+.chips::-webkit-scrollbar{display:none}
+.chip{padding:5px 13px;border:1px solid var(--border);border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap;background:var(--surface);color:var(--text2);transition:all .15s;font-family:'DM Sans',sans-serif;flex-shrink:0}
+.chip:hover{background:var(--surface2);color:var(--text);border-color:var(--border2)}
+.msgs{flex:1;overflow-y:auto;padding:24px 20px;display:flex;flex-direction:column;gap:14px}
+.u-msg{align-self:flex-end;background:var(--blue-bg);color:var(--blue-text);padding:11px 16px;border-radius:14px 14px 3px 14px;max-width:70%;font-size:14px;line-height:1.6;border:1px solid var(--blue-border)}
+.a-row{display:flex;gap:10px;align-items:flex-start;max-width:88%}
+.a-avatar{width:30px;height:30px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;margin-top:2px}
+.bubble{background:var(--surface);border:1px solid var(--border);border-radius:3px 14px 14px 14px;padding:14px 18px;font-size:14px;line-height:1.75;flex:1}
+.bubble h3{font-size:11px;font-weight:600;color:var(--text3);letter-spacing:.07em;text-transform:uppercase;margin:14px 0 5px;border-bottom:1px solid var(--border);padding-bottom:5px}
+.bubble h3:first-child{margin-top:0}
+.bubble ul,.bubble ol{padding-left:20px;margin:6px 0}
+.bubble li{margin:4px 0;color:var(--text2)}
+.bubble li strong{color:var(--text)}
+.bubble hr{border:none;border-top:1px solid var(--border);margin:12px 0}
+.bubble p{margin:5px 0;color:var(--text2)}
+.bubble p strong{color:var(--text)}
+.bubble strong{font-weight:600;color:var(--text)}
+.bubble code{font-family:monospace;font-size:12px;background:var(--surface2);padding:1px 5px;border-radius:4px;border:1px solid var(--border)}
+.welcome-card{background:linear-gradient(135deg,#E6F1FB 0%,#EAF3DE 100%);border:1px solid var(--blue-border);border-radius:var(--radius-lg);padding:20px}
+.welcome-card h2{font-family:'DM Serif Display',serif;font-size:22px;color:var(--blue-text);margin-bottom:6px}
+.welcome-card p{font-size:13px;color:var(--text2);line-height:1.6}
+.dots{display:flex;gap:5px;padding:14px 16px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--text3);animation:bounce 1.2s infinite}
+.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-7px)}}
+.err-bubble{background:var(--red-bg);border:1px solid var(--red-border);color:var(--red-text);padding:11px 16px;border-radius:var(--radius-md);font-size:13px}
+
+/* ── Input ── */
+.footer{padding:14px 20px;border-top:1px solid var(--border);background:var(--surface);display:flex;gap:10px;align-items:flex-end;flex-shrink:0}
+#vw-input{flex:1;padding:10px 14px;border:1px solid var(--border);border-radius:var(--radius-md);font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--surface);resize:none;min-height:42px;max-height:120px;line-height:1.5;outline:none;transition:border-color .15s}
+#vw-input:focus{border-color:var(--blue-mid)}
+#vw-input::placeholder{color:var(--text3)}
+#vw-send{padding:10px 22px;height:42px;background:var(--blue-mid);border:none;border-radius:var(--radius-md);color:#fff;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:all .15s;white-space:nowrap;flex-shrink:0}
+#vw-send:hover{background:#185FA5}
+#vw-send:disabled{opacity:.45;cursor:not-allowed}
+.hint{font-size:11px;color:var(--text3);padding:0 20px 10px;flex-shrink:0}
+
+/* ── Responsive ── */
+@media(max-width:700px){
+  .sidebar{display:none}
+  .header .logo-sub{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">
+    <div class="logo-icon">🗳️</div>
+    <div>
+      <div class="logo-name">VoteWise</div>
+      <div class="logo-sub">Election Education AI · India</div>
+    </div>
+  </div>
+  <div class="lvl-row">
+    <button class="lvl on" data-l="Beginner" onclick="setLvl(this)">Beginner</button>
+    <button class="lvl" data-l="Intermediate" onclick="setLvl(this)">Intermediate</button>
+    <button class="lvl" data-l="Advanced" onclick="setLvl(this)">Advanced</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div>
+      <div class="s-title">Learning modes</div>
+      <button class="mode-btn" onclick="sq('Explain how elections work simply using an everyday analogy')">
+        <div class="mode-icon" style="background:#E6F1FB">📖</div>
+        <div><div class="mode-label">Explain</div><div class="mode-desc">Step-by-step teaching</div></div>
+      </button>
+      <button class="mode-btn" onclick="sq('Show me the complete Indian election timeline from announcement to results in chronological order')">
+        <div class="mode-icon" style="background:#EAF3DE">📅</div>
+        <div><div class="mode-label">Timeline</div><div class="mode-desc">Chronological flow</div></div>
+      </button>
+      <button class="mode-btn" onclick="sq('Quiz me on elections with 4 MCQ questions with answers')">
+        <div class="mode-icon" style="background:#FAEEDA">🧠</div>
+        <div><div class="mode-label">Quiz me</div><div class="mode-desc">Test your knowledge</div></div>
+      </button>
+      <button class="mode-btn" onclick="sq('Compare general elections vs state elections vs by-elections in India in a structured way')">
+        <div class="mode-icon" style="background:#FBEAF0">⚖️</div>
+        <div><div class="mode-label">Compare</div><div class="mode-desc">Side-by-side breakdown</div></div>
+      </button>
+      <button class="mode-btn" onclick="sq('Show me the full election process as a detailed numbered flowchart')">
+        <div class="mode-icon" style="background:#E1F5EE">🔀</div>
+        <div><div class="mode-label">Flowchart</div><div class="mode-desc">Visual step flow</div></div>
+      </button>
+      <button class="mode-btn" onclick="sq('Do a deep dive into voter registration in India — legal requirements, process, Form 6, and edge cases')">
+        <div class="mode-icon" style="background:#EEEDFE">🔬</div>
+        <div><div class="mode-label">Deep dive</div><div class="mode-desc">Technical + legal detail</div></div>
+      </button>
+    </div>
+
+    <hr class="s-divider">
+
+    <div>
+      <div class="s-title">Quick topics</div>
+      <button class="starter-btn" onclick="sq('What is the Model Code of Conduct and when does it apply?')">📜 Model Code of Conduct</button>
+      <button class="starter-btn" onclick="sq('How does voting on an EVM and VVPAT work step by step?')">🖥️ EVM &amp; VVPAT</button>
+      <button class="starter-btn" onclick="sq('What is NOTA and what happens if NOTA gets the most votes?')">🗳️ NOTA explained</button>
+      <button class="starter-btn" onclick="sq('What is the role of the Election Commission of India?')">🏛️ Election Commission</button>
+      <button class="starter-btn" onclick="sq('How does candidate nomination and eligibility work in India?')">📋 Candidate nomination</button>
+      <button class="starter-btn" onclick="sq('How are votes counted and results declared in Indian elections?')">📊 Vote counting</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="chips">
+      <button class="chip" onclick="sq('Explain how elections work simply')">📖 Explain</button>
+      <button class="chip" onclick="sq('Show me the full election timeline')">📅 Timeline</button>
+      <button class="chip" onclick="sq('Quiz me on elections')">🧠 Quiz me</button>
+      <button class="chip" onclick="sq('Compare types of elections')">⚖️ Compare</button>
+      <button class="chip" onclick="sq('Draw a flowchart of the election process')">🔀 Flowchart</button>
+      <button class="chip" onclick="sq('What is the Model Code of Conduct?')">📜 MCC</button>
+      <button class="chip" onclick="sq('How does EVM voting work?')">🖥️ EVM</button>
+      <button class="chip" onclick="sq('What is NOTA?')">🗳️ NOTA</button>
+    </div>
+
+    <div class="msgs" id="msgs">
+      <div class="a-row">
+        <div class="a-avatar">🗳️</div>
+        <div class="welcome-card">
+          <h2>Welcome to VoteWise!</h2>
+          <p style="margin-bottom:12px">Your step-by-step guide to understanding how Indian elections work. Choose your level above, pick a mode from the sidebar, or just ask anything below.</p>
+          <p style="font-size:12px;color:#5F5E5A">Try: "Explain elections simply" · "Quiz me" · "Show the election timeline"</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hint">Press Enter to send · Shift+Enter for new line</div>
+    <div class="footer">
+      <textarea id="vw-input" placeholder="Ask anything about elections…" rows="1" onkeydown="hk(event)" oninput="autosize(this)"></textarea>
+      <button id="vw-send" onclick="send()">Send →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let hist = [];
+let lvl = 'Beginner';
+let busy = false;
+
+function setLvl(btn) {
+  document.querySelectorAll('.lvl').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  lvl = btn.dataset.l;
+}
+
+function autosize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+}
+
+function md(txt) {
+  const lines = txt.split('\n');
+  let html = '', inUl = false, inOl = false;
+  for (let line of lines) {
+    line = line.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    line = line.replace(/`(.+?)`/g, '<code>$1</code>');
+    if (/^#{1,3} /.test(line)) {
+      flush(); html += `<h3>${line.replace(/^#+\s/, '')}</h3>`;
+    } else if (/^[-•] /.test(line)) {
+      if (!inUl) { if (inOl) { html += '</ol>'; inOl = false; } html += '<ul>'; inUl = true; }
+      html += `<li>${line.slice(2)}</li>`;
+    } else if (/^\d+\. /.test(line)) {
+      if (!inOl) { if (inUl) { html += '</ul>'; inUl = false; } html += '<ol>'; inOl = true; }
+      html += `<li>${line.replace(/^\d+\. /, '')}</li>`;
+    } else if (/^-{3,}$/.test(line.trim())) {
+      flush(); html += '<hr>';
+    } else if (line.trim() === '') {
+      flush();
+    } else {
+      flush();
+      if (line.trim()) html += `<p>${line}</p>`;
+    }
+  }
+  flush();
+  return html;
+  function flush() { if (inUl) { html += '</ul>'; inUl = false; } if (inOl) { html += '</ol>'; inOl = false; } }
+}
+
+function addUser(txt) {
+  const box = document.getElementById('msgs');
+  const d = document.createElement('div');
+  d.className = 'u-msg';
+  d.style.alignSelf = 'flex-end';
+  d.textContent = txt;
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+}
+
+function addAssistant(txt) {
+  const box = document.getElementById('msgs');
+  const row = document.createElement('div');
+  row.className = 'a-row';
+  row.innerHTML = `<div class="a-avatar">🗳️</div><div class="bubble">${md(txt)}</div>`;
+  box.appendChild(row);
+  box.scrollTop = box.scrollHeight;
+}
+
+function showDots() {
+  const box = document.getElementById('msgs');
+  const row = document.createElement('div');
+  row.className = 'a-row'; row.id = 'dots-row';
+  row.innerHTML = `<div class="a-avatar">🗳️</div><div class="bubble"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></div>`;
+  box.appendChild(row);
+  box.scrollTop = box.scrollHeight;
+}
+
+function hideDots() { const el = document.getElementById('dots-row'); if (el) el.remove(); }
+
+async function send() {
+  if (busy) return;
+  const inp = document.getElementById('vw-input');
+  const txt = inp.value.trim();
+  if (!txt) return;
+  inp.value = ''; inp.style.height = 'auto'; busy = true;
+  document.getElementById('vw-send').disabled = true;
+  addUser(txt);
+  showDots();
+
+  const userMsg = `[User level: ${lvl}]\n${txt}`;
+  hist.push({ role: 'user', content: userMsg });
+  if (hist.length > 24) hist = hist.slice(-24);
+
+  try {
+    const res = await fetch('/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: hist })
+    });
+    const data = await res.json();
+    hideDots();
+    if (data.error) throw new Error(data.error);
+    hist[hist.length - 1].content = txt;
+    hist.push({ role: 'assistant', content: data.reply });
+    addAssistant(data.reply);
+  } catch (e) {
+    hideDots();
+    const box = document.getElementById('msgs');
+    const err = document.createElement('div');
+    err.className = 'err-bubble';
+    err.textContent = 'Error: ' + e.message + '. Please check your ANTHROPIC_API_KEY.';
+    box.appendChild(err);
+    box.scrollTop = box.scrollHeight;
+    hist.pop();
+  }
+
+  busy = false;
+  document.getElementById('vw-send').disabled = false;
+  inp.focus();
+}
+
+function sq(text) {
+  const inp = document.getElementById('vw-input');
+  inp.value = text;
+  send();
+}
+
+function hk(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }
+}
+</script>
+</body>
+</html>
